@@ -1,0 +1,21 @@
+/* style.css — Exercício 04: Dashboard KPI JBS · DAD 2026 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --jbs: #C8102E; --navy: #1A1A1A; --verde: #15803D; --verde-soft: #DCFCE7;
+  --vermelho-soft: #FEE2E2; --cinza: #F5F5F5; --branco: #FFFFFF;
+  --texto: #555; --sombra: 0 2px 8px rgba(0,0,0,0.09);
+}
+body { font-family: sans-serif; background: var(--cinza); color: var(--navy); padding: 2rem; }
+#dashboard { max-width: 960px; margin: 0 auto; }
+.jbs-header { background: var(--jbs); color: var(--branco); padding: 1.5rem 2rem; border-radius: 10px 10px 0 0; margin-bottom: 1.5rem; }
+.jbs-header h1 { font-size: 1.6rem; }
+.jbs-header .subtitulo { font-size: 0.85rem; opacity: 0.85; margin-top: 0.3rem; }
+#kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1rem; margin-bottom: 1rem; }
+.kpi-card { background: var(--branco); border-radius: 8px; padding: 1.2rem; box-shadow: var(--sombra); border-left: 4px solid var(--jbs); }
+.kpi-empresa { font-size: 0.95rem; color: var(--texto); margin-bottom: 0.5rem; }
+.kpi-valor { font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+.kpi-meta { font-size: 0.8rem; color: var(--texto); margin-top: 0.25rem; }
+.kpi-status { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 20px; margin-top: 0.5rem; }
+.tendencia-alta { background: var(--verde-soft); color: var(--verde); }
+.tendencia-queda { background: var(--vermelho-soft); color: var(--jbs); }
+.analise-box { background: var(--navy); color: var(--branco); padding: 1rem 1.5rem; border-radius: 0 0 10px 10px; font-size: 0.9rem; white-space: pre-line; line-height: 1.7; }

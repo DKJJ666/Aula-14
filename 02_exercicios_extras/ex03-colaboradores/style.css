@@ -1,0 +1,56 @@
+/* style.css — Exercício 03: Colaboradores Germinare · DAD 2026 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --teal: #0D9488; --navy: #1B2A4A; --verde: #15803D;
+  --verde-soft: #DCFCE7; --vermelho: #B91C1C; --vermelho-soft: #FEE2E2;
+  --cinza: #F1F5F9; --branco: #FFFFFF; --texto: #334155;
+  --sombra: 0 2px 8px rgba(0,0,0,0.09);
+}
+body { font-family: sans-serif; background: var(--cinza); color: var(--navy); padding: 2rem; }
+#painel-rh { max-width: 900px; margin: 0 auto; }
+.rh-header {
+  background: var(--teal); color: var(--branco);
+  padding: 1.5rem 2rem; border-radius: 10px 10px 0 0; margin-bottom: 1rem;
+}
+.rh-header h1 { font-size: 1.5rem; }
+.rh-header .subtitulo { font-size: 0.85rem; opacity: 0.85; margin-top: 0.3rem; }
+#lista-colaboradores {
+  background: var(--branco); border-radius: 8px;
+  box-shadow: var(--sombra); overflow: hidden; margin-bottom: 1rem;
+}
+.colaborador {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--cinza); flex-wrap: wrap;
+}
+.colaborador:last-child { border-bottom: none; }
+.col-nome { font-weight: 700; min-width: 140px; }
+.col-cargo { color: var(--texto); font-size: 0.9rem; flex: 1; }
+.col-status {
+  font-size: 0.78rem; font-weight: 700;
+  padding: 0.2rem 0.6rem; border-radius: 20px; text-transform: uppercase;
+}
+.col-status.presente  { background: var(--verde-soft); color: var(--verde); }
+.col-status.remoto    { background: #DBEAFE; color: #1D4ED8; }
+.col-status.ausente   { background: var(--vermelho-soft); color: var(--vermelho); }
+.col-secreto { font-size: 0.8rem; color: #94A3B8; }
+.painel-acoes {
+  background: var(--branco); border-radius: 8px;
+  padding: 1.2rem; box-shadow: var(--sombra); margin-bottom: 1rem;
+}
+.input-grupo { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.input-grupo label { font-size: 0.9rem; color: var(--texto); }
+.input-grupo input {
+  flex: 1; min-width: 200px; padding: 0.5rem 0.75rem;
+  border: 1.5px solid #E2E8F0; border-radius: 6px; font-size: 0.9rem;
+}
+.input-grupo input:focus { outline: none; border-color: var(--teal); }
+.input-grupo button {
+  padding: 0.5rem 1.25rem; background: var(--teal);
+  color: var(--branco); border: none; border-radius: 6px; cursor: pointer; font-weight: 600;
+}
+.quadro { margin-top: 0.75rem; min-height: 2rem; font-size: 0.95rem; color: var(--navy); font-style: italic; white-space: pre-line; }
+.resumo-box {
+  background: var(--navy); color: var(--branco);
+  padding: 1rem 1.5rem; border-radius: 0 0 10px 10px;
+  font-size: 0.85rem; white-space: pre-line; line-height: 1.6;
+}

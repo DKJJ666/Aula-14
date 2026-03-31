@@ -1,0 +1,265 @@
+/*
+  ============================================================
+  Projeto: Painel Colaborador J&F
+  Arquivo: style.css
+  ============================================================
+
+  HISTÓRICO:
+  Aula 13 → reset, variáveis, tipografia, cabeçalho, seções,
+            lista de produtos, destaque, botão, rodapé
+  Aula 14 → cabecalho flex, badge de status, saudação,
+            métricas grid, notificações, tags de preço
+
+  REGRA: nunca delete o código de aulas anteriores.
+  Adicione sempre abaixo do que já existe.
+  ============================================================
+*/
+
+
+/* ══════════════════════════════════════════════════════════
+   AULA 13 — BASE
+   ══════════════════════════════════════════════════════════ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cor-primaria:    #1B2A4A;
+  --cor-secundaria:  #1D6FA4;
+  --cor-destaque:    #C9A227;
+  --cor-fundo:       #F1F5F9;
+  --cor-branco:      #FFFFFF;
+  --cor-texto:       #0F172A;
+  --cor-texto-med:   #334155;
+  --cor-borda:       #E2E8F0;
+  --cor-verde:       #15803D;
+  --raio-borda:      8px;
+  --sombra-suave:    0 2px 8px rgba(0,0,0,0.08);
+}
+
+body {
+  font-family: sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  padding: 1.5rem;
+}
+
+#app {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* Cabeçalho — base Aula 13 (será estendido na Aula 14) */
+.cabecalho {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  padding: 1.5rem 2rem;
+  border-radius: var(--raio-borda);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.cabecalho h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.cabecalho .subtitulo {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 0.25rem;
+}
+
+.secao {
+  background-color: var(--cor-branco);
+  border-radius: var(--raio-borda);
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--sombra-suave);
+  border: 1px solid var(--cor-borda);
+}
+
+.secao h2 {
+  font-size: 1.2rem;
+  color: var(--cor-primaria);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--cor-destaque);
+}
+
+.secao p {
+  color: var(--cor-texto-med);
+  margin-bottom: 0.75rem;
+}
+
+.secao p:last-child {
+  margin-bottom: 0;
+}
+
+#lista {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.item {
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto-med);
+  font-weight: 500;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.item:hover {
+  border-color: var(--cor-secundaria);
+  background-color: #DBEAFE;
+}
+
+.item.destaque {
+  background-color: #DCFCE7;
+  border-color: var(--cor-verde);
+  color: var(--cor-verde);
+  font-weight: 700;
+}
+
+.item.destaque:hover {
+  background-color: #BBF7D0;
+}
+
+.btn-primario {
+  display: inline-block;
+  background-color: var(--cor-secundaria);
+  color: var(--cor-branco);
+  border: none;
+  border-radius: var(--raio-borda);
+  padding: 0.55rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primario:hover { background-color: var(--cor-primaria); }
+.btn-primario:active { transform: translateY(1px); }
+
+.rodape {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--cor-texto-med);
+  padding: 1rem 0;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--cor-borda);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   ✦ AULA 14 — Adições desta aula
+   ══════════════════════════════════════════════════════════ */
+
+/* Cabeçalho: flex para alinhar título + badge lado a lado */
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cabecalho-info { flex: 1; }
+
+/* Badge de status */
+.status-badge {
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.12);
+  color: var(--cor-branco);
+}
+/* ✦ Aula 16 vai adicionar classList.add('online') via JS */
+.status-badge.online { background: rgba(21,128,61,0.8); }
+
+/* Texto de saudação */
+.saudacao-texto {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--cor-primaria);
+  min-height: 1.5rem;
+}
+
+/* Grid de métricas — 4 cards em linha adaptável */
+.metricas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+.metrica-card {
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  border-left: 3px solid var(--cor-secundaria);
+}
+.metrica-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--cor-texto-med);
+}
+.metrica-valor {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+/* Lista de notificações */
+.lista-notificacoes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.notif-placeholder {
+  color: var(--cor-texto-med);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+/* Gerados via innerHTML na Aula 14 */
+.notif-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.notif-item .notif-hora {
+  font-weight: 700;
+  min-width: 3rem;
+}
+.notif-item.alerta  { background: #FEF3C7; color: #B45309; }
+.notif-item.info    { background: #DBEAFE; color: #1D6FA4; }
+.notif-item.sucesso { background: #DCFCE7; color: #15803D; }
+
+/* Tags de preço nos produtos */
+.preco-tag {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cor-secundaria);
+  background: #DBEAFE;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}

@@ -1,0 +1,240 @@
+/*
+  ============================================================
+  ARQUIVO 02 — 02_style.css
+  Projeto: Painel Colaborador J&F
+  Disciplina: DAD 2026 · Aula 14
+  ============================================================
+
+  ESTRUTURA DO CSS:
+  ──────────────────
+  1. Reset e variáveis globais
+  2. Layout geral
+  3. Cabeçalho
+  4. Seções
+  5. Métricas
+  6. Notificações (nova Aula 14)
+  7. Lista de produtos
+  8. Rodapé
+
+  NOVO NA AULA 14:
+  ─────────────────
+  Classes para os diferentes tipos de notificação:
+  .notif-alerta, .notif-info, .notif-sucesso
+  Badge de status do sistema: .status-badge
+*/
+
+/* ─────────────────────────────────────────────────────────
+   1. RESET E VARIÁVEIS
+──────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --jf-teal:     #0D9488;
+  --jf-navy:     #1B2A4A;
+  --jf-blue:     #1D6FA4;
+  --verde:       #15803D;
+  --verde-soft:  #DCFCE7;
+  --azul-soft:   #DBEAFE;
+  --amber:       #B45309;
+  --amber-soft:  #FEF3C7;
+  --vermelho:    #B91C1C;
+  --vermelho-soft:#FEE2E2;
+  --cinza-claro: #F1F5F9;
+  --cinza-borda: #E2E8F0;
+  --texto-med:   #475569;
+  --branco:      #FFFFFF;
+  --sombra:      0 2px 8px rgba(0,0,0,0.08);
+}
+
+body {
+  font-family: sans-serif;
+  background: var(--cinza-claro);
+  color: var(--jf-navy);
+  padding: 1.5rem;
+}
+
+/* ─────────────────────────────────────────────────────────
+   2. LAYOUT GERAL
+──────────────────────────────────────────────────────────── */
+#app { max-width: 960px; margin: 0 auto; }
+
+/* ─────────────────────────────────────────────────────────
+   3. CABEÇALHO
+──────────────────────────────────────────────────────────── */
+.cabecalho {
+  background: var(--jf-navy);
+  color: var(--branco);
+  padding: 1.25rem 1.5rem;
+  border-radius: 10px 10px 0 0;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cabecalho-info h1 { font-size: 1.4rem; }
+.cabecalho-info .subtitulo {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-top: 0.2rem;
+}
+
+/* Badge de status — preenchido via textContent na Aula 14 */
+.status-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.12);
+  color: var(--branco);
+  white-space: nowrap;
+}
+.status-badge.online {
+  background: var(--verde-soft);
+  color: var(--verde);
+}
+
+/* ─────────────────────────────────────────────────────────
+   4. SEÇÕES
+──────────────────────────────────────────────────────────── */
+.secao {
+  background: var(--branco);
+  border-radius: 8px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: var(--sombra);
+  margin-bottom: 1rem;
+}
+
+.secao h2 {
+  font-size: 1rem;
+  color: var(--jf-teal);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--cinza-borda);
+}
+
+/* Saudação */
+.saudacao-texto {
+  font-size: 1rem;
+  color: var(--jf-navy);
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────────────────
+   5. MÉTRICAS
+──────────────────────────────────────────────────────────── */
+.metricas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.metrica-card {
+  background: var(--cinza-claro);
+  border-radius: 6px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-left: 3px solid var(--jf-teal);
+}
+
+.metrica-label {
+  font-size: 0.75rem;
+  color: var(--texto-med);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.metrica-valor {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--jf-navy);
+}
+
+/* ─────────────────────────────────────────────────────────
+   6. NOTIFICAÇÕES — NOVO NA AULA 14
+   Geradas via innerHTML com array de dados internos
+──────────────────────────────────────────────────────────── */
+.lista-notificacoes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Placeholder enquanto o JS não rodou */
+.notif-placeholder {
+  color: var(--texto-med);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Classes dos itens gerados pelo innerHTML */
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.notif-item .notif-hora {
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  padding-top: 0.05rem;
+  min-width: 3rem;
+}
+
+.notif-item .notif-msg { flex: 1; line-height: 1.4; }
+
+.notif-alerta  { background: var(--amber-soft); color: var(--amber); }
+.notif-info    { background: var(--azul-soft);  color: var(--jf-blue); }
+.notif-sucesso { background: var(--verde-soft); color: var(--verde); }
+
+/* ─────────────────────────────────────────────────────────
+   7. LISTA DE PRODUTOS
+──────────────────────────────────────────────────────────── */
+#lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.85rem;
+  background: var(--cinza-claro);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.item.destaque {
+  background: var(--amber-soft);
+  font-weight: 600;
+}
+
+.preco-tag {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--jf-teal);
+}
+
+/* ─────────────────────────────────────────────────────────
+   8. RODAPÉ
+──────────────────────────────────────────────────────────── */
+.rodape {
+  text-align: center;
+  padding: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--texto-med);
+  margin-top: 0.5rem;
+}

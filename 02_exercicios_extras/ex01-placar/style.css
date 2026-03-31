@@ -1,0 +1,133 @@
+/*
+  style.css — Exercício 01: Placar de Transações · Banco Original
+  DAD 2026 · Aula 14 · Germinare TECH
+*/
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --banco-azul:    #004B8D;
+  --banco-escuro:  #002244;
+  --verde-ok:      #15803D;
+  --verde-soft:    #DCFCE7;
+  --vermelho:      #B91C1C;
+  --vermelho-soft: #FEE2E2;
+  --azul-soft:     #DBEAFE;
+  --cinza-claro:   #F1F5F9;
+  --cinza-borda:   #E2E8F0;
+  --texto-med:     #334155;
+  --branco:        #FFFFFF;
+  --sombra:        0 2px 8px rgba(0,0,0,0.09);
+}
+
+body {
+  font-family: sans-serif;
+  background: var(--cinza-claro);
+  color: var(--banco-escuro);
+  padding: 2rem;
+}
+
+#painel-banco { max-width: 900px; margin: 0 auto; }
+
+/* Header */
+.banco-header {
+  background: var(--banco-azul);
+  color: var(--branco);
+  padding: 1.5rem 2rem;
+  border-radius: 10px 10px 0 0;
+  margin-bottom: 1.5rem;
+}
+.banco-header h1 { font-size: 1.6rem; }
+.banco-header .subtitulo { font-size: 0.9rem; opacity: 0.8; margin-top: 0.3rem; }
+
+/* Stats */
+.painel-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: var(--branco);
+  border-radius: 8px;
+  padding: 1.2rem;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--texto-med);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-valor {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--banco-escuro);
+}
+.stat-valor.verde    { color: var(--verde-ok); }
+.stat-valor.vermelho { color: var(--vermelho); }
+.stat-valor.azul     { color: var(--banco-azul); }
+
+/* Ações */
+.painel-acoes {
+  background: var(--branco);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+  margin-bottom: 1rem;
+}
+
+.input-grupo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.input-grupo label { font-size: 0.9rem; color: var(--texto-med); }
+
+.input-grupo input {
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--cinza-borda);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  flex: 1;
+  min-width: 200px;
+}
+.input-grupo input:focus { outline: none; border-color: var(--banco-azul); }
+
+.input-grupo button {
+  padding: 0.5rem 1.25rem;
+  background: var(--banco-azul);
+  color: var(--branco);
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.input-grupo button:hover { background: var(--banco-escuro); }
+
+.saudacao {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--banco-azul);
+  min-height: 1.5rem;
+}
+
+/* Footer */
+.banco-footer {
+  background: var(--banco-escuro);
+  color: var(--branco);
+  padding: 0.9rem 1.5rem;
+  border-radius: 0 0 10px 10px;
+  font-size: 0.85rem;
+}

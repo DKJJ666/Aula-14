@@ -1,0 +1,40 @@
+/* style.css — Slide 08: Live Code Painel Banco Original */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #1B2A4A; --teal: #0D9488; --cinza: #F1F5F9;
+  --branco: #FFFFFF; --texto: #334155; --sombra: 0 2px 8px rgba(0,0,0,0.09);
+}
+body { font-family: sans-serif; background: var(--cinza); color: var(--navy); padding: 2rem; }
+#app { max-width: 800px; margin: 0 auto; }
+.cab {
+  background: var(--navy); color: var(--branco);
+  padding: 1.2rem 1.5rem; border-radius: 8px 8px 0 0;
+  margin-bottom: 1rem; display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+}
+.cab h1 { font-size: 1.3rem; }
+.cab #saudacao { font-size: 0.9rem; opacity: 0.8; }
+.badge {
+  font-size: 0.8rem; font-weight: bold; padding: 0.25rem 0.75rem;
+  border-radius: 20px; background: rgba(255,255,255,0.12);
+}
+.metricas { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.card {
+  background: var(--branco); border-radius: 8px; padding: 1rem 1.25rem;
+  box-shadow: var(--sombra); flex: 1; min-width: 180px;
+  display: flex; flex-direction: column; gap: 0.3rem;
+}
+.label { font-size: 0.78rem; color: var(--texto); text-transform: uppercase; font-weight: 600; }
+.valor { font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+.notif-section {
+  background: var(--branco); border-radius: 8px;
+  padding: 1.2rem 1.5rem; box-shadow: var(--sombra);
+}
+.notif-section h2 { font-size: 1rem; color: var(--teal); margin-bottom: 0.75rem; }
+#notificacoes { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.placeholder { color: var(--texto); font-style: italic; font-size: 0.9rem; }
+.notif { display: flex; gap: 0.75rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.9rem; }
+.notif .hora { font-weight: 700; min-width: 3rem; }
+.alerta  { background: #FEF3C7; color: #B45309; }
+.info    { background: #DBEAFE; color: #1D6FA4; }
+.sucesso { background: #DCFCE7; color: #15803D; }

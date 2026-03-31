@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+  EXERCÍCIO 01 — Painel de Transações · Banco Original
+  Nível: ⭐ Iniciante
+  Aula 14 · DAD 2026 · Germinare TECH
+  ─────────────────────────────────────
+  SITUAÇÃO-PROBLEMA:
+  O sistema interno do Banco Original exibe um painel de
+  transações do dia. Cada transação tem dados armazenados em
+  atributos data-* no HTML. Você deve usar textContent para
+  ler informações do DOM e atualizar o painel com segurança.
+
+  DICA: inspecione os atributos data-* antes de codar.
+  F12 → Elements → veja data-tipo, data-valor, data-hora.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de Transações — Exercício 01</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="painel-banco">
+
+    <header class="banco-header">
+      <h1 id="titulo-painel">Painel de Operações</h1>
+      <p class="banco-subtitulo">Banco Original — Sistema Interno</p>
+    </header>
+
+    <!-- Placar de estatísticas — atualizado via textContent -->
+    <section class="painel-stats">
+
+      <div class="stat-card">
+        <span class="stat-label">Total de Transações</span>
+        <span class="stat-valor" id="total-transacoes">Carregando...</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Créditos</span>
+        <span class="stat-valor verde" id="total-creditos">Carregando...</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Débitos</span>
+        <span class="stat-valor vermelho" id="total-debitos">Carregando...</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Volume Total</span>
+        <span class="stat-valor azul" id="volume-total">Carregando...</span>
+      </div>
+
+    </section>
+
+    <!-- Lista de transações — cada item tem data-* com dados reais -->
+    <section id="secao-transacoes" class="secao">
+      <h2>Transações Recentes</h2>
+
+      <ul id="lista-transacoes">
+
+        <li class="transacao" data-tipo="credito" data-valor="1500.00" data-hora="09:14" data-conta="0001-7">
+          <span class="trans-hora">09:14</span>
+          <span class="trans-descricao">Depósito PIX — Seara Alimentos</span>
+          <span class="trans-valor positivo">+ R$ 1.500,00</span>
+        </li>
+
+        <li class="transacao" data-tipo="debito" data-valor="320.50" data-hora="09:32" data-conta="0002-3">
+          <span class="trans-hora">09:32</span>
+          <span class="trans-descricao">Pagamento — Fornecedor JBS</span>
+          <span class="trans-valor negativo">- R$ 320,50</span>
+        </li>
+
+        <li class="transacao" data-tipo="credito" data-valor="800.00" data-hora="10:05" data-conta="0003-8">
+          <span class="trans-hora">10:05</span>
+          <span class="trans-descricao">TED recebido — Vigor Laticínios</span>
+          <span class="trans-valor positivo">+ R$ 800,00</span>
+        </li>
+
+        <li class="transacao" data-tipo="debito" data-valor="150.00" data-hora="10:48" data-conta="0001-7">
+          <span class="trans-hora">10:48</span>
+          <span class="trans-descricao">Tarifa bancária mensal</span>
+          <span class="trans-valor negativo">- R$ 150,00</span>
+        </li>
+
+        <li class="transacao alerta" data-tipo="credito" data-valor="52000.00" data-hora="11:22" data-conta="0004-1">
+          <span class="trans-hora">11:22</span>
+          <span class="trans-descricao">Transferência acima do limite — Flora S.A.</span>
+          <span class="trans-valor positivo">+ R$ 52.000,00</span>
+        </li>
+
+        <li class="transacao" data-tipo="debito" data-valor="95.80" data-hora="13:10" data-conta="0002-3">
+          <span class="trans-hora">13:10</span>
+          <span class="trans-descricao">Estorno — Compra cancelada</span>
+          <span class="trans-valor negativo">- R$ 95,80</span>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- Campo de saudação — dado externo do usuário -->
+    <section class="secao painel-acoes">
+      <div class="input-grupo">
+        <label for="nome-gerente">Nome do gerente responsável:</label>
+        <input type="text" id="nome-gerente" placeholder="Digite seu nome">
+        <button id="btn-saudacao">Identificar</button>
+      </div>
+      <p id="saudacao-personalizada" class="saudacao"></p>
+    </section>
+
+    <footer class="banco-footer">
+      <p id="status-sistema">Sistema inicializando...</p>
+    </footer>
+
+  </main>
+
+  <script src="exercicio.js"></script>
+  <!-- <script src="gabarito.js"></script> -->
+
+</body>
+</html>

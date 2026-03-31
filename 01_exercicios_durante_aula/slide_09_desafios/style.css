@@ -1,0 +1,43 @@
+/* style.css — Slide 09: Desafios em Mesa */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #1B2A4A; --teal: #0D9488; --cinza: #F1F5F9;
+  --verde: #15803D; --verde-soft: #DCFCE7;
+  --vermelho: #B91C1C; --vermelho-soft: #FEE2E2;
+  --branco: #FFFFFF; --texto: #334155; --sombra: 0 2px 8px rgba(0,0,0,0.09);
+}
+body { font-family: sans-serif; background: var(--cinza); color: var(--navy); padding: 2rem; }
+#app { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+.cab {
+  background: var(--navy); color: var(--branco);
+  padding: 1.2rem 1.5rem; border-radius: 8px;
+}
+.cab h1 { font-size: 1.3rem; }
+.secao {
+  background: var(--branco); border-radius: 8px;
+  padding: 1.2rem 1.5rem; box-shadow: var(--sombra);
+}
+.secao h2 { font-size: 1rem; color: var(--teal); margin-bottom: 0.75rem; }
+.card {
+  background: var(--cinza); border-radius: 6px; padding: 0.9rem 1rem;
+  display: flex; flex-direction: column; gap: 0.3rem;
+  border-left: 3px solid var(--teal); max-width: 280px;
+}
+.label { font-size: 0.78rem; color: var(--texto); font-weight: 600; text-transform: uppercase; }
+.valor { font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+.input-grupo { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.75rem; }
+.input-grupo input {
+  flex: 1; min-width: 200px; padding: 0.5rem 0.75rem;
+  border: 1.5px solid #E2E8F0; border-radius: 6px; font-size: 0.95rem;
+}
+.input-grupo input:focus { outline: none; border-color: var(--teal); }
+.input-grupo button {
+  padding: 0.5rem 1.25rem; background: var(--teal);
+  color: var(--branco); border: none; border-radius: 6px;
+  font-size: 0.9rem; font-weight: bold; cursor: pointer;
+}
+.saudacao { font-size: 1rem; font-weight: 600; color: var(--navy); min-height: 1.5rem; }
+.lista-status { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.status-item { padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600; }
+.status-item.online  { background: var(--verde-soft);   color: var(--verde); }
+.status-item.offline { background: var(--vermelho-soft); color: var(--vermelho); }

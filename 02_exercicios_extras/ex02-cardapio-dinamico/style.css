@@ -1,0 +1,135 @@
+/*
+  style.css — Exercício 02: Cardápio Dinâmico Seara
+  DAD 2026 · Aula 14 · Germinare TECH
+*/
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --seara-laranja: #E84B1A;
+  --seara-escuro:  #2D1A0A;
+  --cinza-claro:   #F5F5F5;
+  --cinza-borda:   #E0E0E0;
+  --verde-ok:      #15803D;
+  --verde-soft:    #DCFCE7;
+  --laranja-soft:  #FFF0EB;
+  --texto-med:     #555555;
+  --branco:        #FFFFFF;
+  --sombra:        0 2px 8px rgba(0,0,0,0.09);
+}
+
+body {
+  font-family: sans-serif;
+  background: var(--cinza-claro);
+  color: var(--seara-escuro);
+  padding: 2rem;
+}
+
+#cardapio { max-width: 960px; margin: 0 auto; }
+
+.cardapio-header {
+  background: var(--seara-laranja);
+  color: var(--branco);
+  padding: 1.5rem 2rem;
+  border-radius: 10px 10px 0 0;
+  margin-bottom: 1rem;
+}
+.cardapio-header h1 { font-size: 1.6rem; }
+.cardapio-header .subtitulo { font-size: 0.9rem; opacity: 0.85; margin-top: 0.3rem; }
+
+/* Filtros */
+.filtro-barra {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.btn-filtro {
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--seara-laranja);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--seara-laranja);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-filtro.ativo,
+.btn-filtro:hover {
+  background: var(--seara-laranja);
+  color: var(--branco);
+}
+
+/* Lista de produtos */
+#lista-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Placeholder */
+.placeholder-texto {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--texto-med);
+  font-style: italic;
+  padding: 2rem;
+}
+
+/* Cards gerados via innerHTML */
+.card-produto {
+  background: var(--branco);
+  border-radius: 8px;
+  padding: 1.2rem;
+  box-shadow: var(--sombra);
+  border-top: 4px solid var(--seara-laranja);
+}
+.card-produto.promocao {
+  border-top-color: var(--verde-ok);
+}
+.card-produto h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--seara-escuro);
+}
+.card-produto .preco {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--seara-laranja);
+}
+.card-produto .kcal {
+  font-size: 0.8rem;
+  color: var(--texto-med);
+  margin-top: 0.25rem;
+}
+.card-produto .tag-promo {
+  display: inline-block;
+  background: var(--verde-soft);
+  color: var(--verde-ok);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+}
+.card-produto .categoria-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  color: var(--texto-med);
+  margin-top: 0.25rem;
+  text-transform: capitalize;
+}
+
+/* Resumo */
+.resumo-box {
+  background: var(--seara-escuro);
+  color: var(--branco);
+  padding: 1rem 1.5rem;
+  border-radius: 0 0 10px 10px;
+  font-size: 0.9rem;
+  white-space: pre-line;
+  line-height: 1.6;
+}

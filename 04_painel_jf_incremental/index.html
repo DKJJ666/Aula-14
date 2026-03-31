@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  Projeto: Painel Colaborador J&F
+  Disciplina: DAD 2026 — Desenvolvimento de Aplicações Dinâmicas
+  Professor: Rodolfo Gonçalves da Silva · Germinare TECH / Instituto J&F
+
+  HISTÓRICO DE AULAS (o que foi adicionado em cada uma):
+  ──────────────────────────────────────────────────────
+  Aula 13 → estrutura semântica inicial, catálogo de produtos,
+            seção "Sobre o Grupo", seletores DOM praticados
+  Aula 14 → badge de status, saudação personalizada, métricas,
+            notificações (innerHTML), tags de preço (textContent),
+            span display:none para demo textContent vs innerText
+
+  REGRA DO PROJETO:
+  ──────────────────
+  Nunca delete código de aulas anteriores.
+  Cada aula adiciona uma camada — o projeto cresce verticalmente.
+  ============================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel Colaborador J&F</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main id="app">
+
+    <!-- ═══════════════════════════════════════════════════
+      CABEÇALHO
+      Aula 13: estrutura básica com h1 e subtítulo estático
+      Aula 14: subtítulo dinâmico via textContent + badge de status
+    ════════════════════════════════════════════════════════ -->
+    <header class="cabecalho">
+      <div class="cabecalho-info">
+        <h1 id="titulo-painel">Painel Colaborador J&F</h1>
+
+        <!-- ✦ AULA 14: preenchido via textContent pelo script.js -->
+        <p id="subtitulo-painel" class="subtitulo">Carregando...</p>
+      </div>
+
+      <!-- ✦ AULA 14: badge atualizado via textContent + classList.add('online') -->
+      <span id="status-sistema" class="status-badge">● Offline</span>
+    </header>
+
+
+    <!-- ═══════════════════════════════════════════════════
+      ✦ AULA 14 — SEÇÃO: SAUDAÇÃO PERSONALIZADA
+      Dado do colaborador → textContent obrigatório (nunca innerHTML)
+      O span.saudacao-secreto com display:none demonstra que
+      textContent retorna texto oculto; innerText não retorna.
+    ════════════════════════════════════════════════════════ -->
+    <section id="secao-saudacao" class="secao">
+      <h2>Bem-vindo(a) ao Painel</h2>
+      <p id="saudacao-colaborador" class="saudacao-texto">
+        Identificando colaborador...
+      </p>
+      <!--
+        ✦ AULA 14 — span oculto para demonstração didática:
+        textContent → inclui "CARGO_CONFIDENCIAL: Gerente"
+        innerText   → NÃO inclui (respeita display:none)
+      -->
+      <span class="saudacao-secreto" style="display:none">
+        CARGO_CONFIDENCIAL: Gerente
+      </span>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════
+      ✦ AULA 14 — SEÇÃO: MÉTRICAS DO DIA
+      Valores numéricos → textContent (texto puro, sem tags HTML)
+    ════════════════════════════════════════════════════════ -->
+    <section id="secao-metricas" class="secao">
+      <h2>Métricas do Dia</h2>
+      <div class="metricas-grid">
+
+        <!-- ✦ AULA 14: cada .metrica-valor atualizado via textContent -->
+        <div class="metrica-card" id="card-tarefas">
+          <span class="metrica-label">Tarefas Concluídas</span>
+          <span class="metrica-valor" id="valor-tarefas">--</span>
+        </div>
+
+        <div class="metrica-card" id="card-reunioes">
+          <span class="metrica-label">Reuniões Hoje</span>
+          <span class="metrica-valor" id="valor-reunioes">--</span>
+        </div>
+
+        <div class="metrica-card" id="card-mensagens">
+          <span class="metrica-label">Mensagens não Lidas</span>
+          <span class="metrica-valor" id="valor-mensagens">--</span>
+        </div>
+
+        <div class="metrica-card" id="card-produtividade">
+          <span class="metrica-label">Produtividade</span>
+          <span class="metrica-valor" id="valor-produtividade">--</span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════
+      ✦ AULA 14 — SEÇÃO: NOTIFICAÇÕES CORPORATIVAS
+      Lista gerada via innerHTML — dados do array interno.
+      Por que innerHTML é seguro aqui?
+      Os dados NÃO vêm do usuário — vêm do array no script.js.
+      O desenvolvedor controla 100% do conteúdo inserido.
+    ════════════════════════════════════════════════════════ -->
+    <section id="secao-notificacoes" class="secao">
+      <h2>Notificações Corporativas</h2>
+      <ul id="lista-notificacoes" class="lista-notificacoes">
+        <li class="notif-placeholder">Carregando notificações...</li>
+      </ul>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════
+      AULA 13 — CATÁLOGO DE PRODUTOS
+      Aula 14: adicionado <span class="preco-tag"> em cada item
+               para ser atualizado via textContent
+      Aula 15: este HTML será gerado dinamicamente por JavaScript
+               (createElement + append) a partir de um array
+    ════════════════════════════════════════════════════════ -->
+    <section id="catalogo" class="secao">
+      <h2>Produtos do Grupo J&F</h2>
+
+      <ul id="lista">
+
+        <!-- Aula 13: item base · Aula 14: + span de preço -->
+        <li class="item" data-marca="seara" data-preco="12.80">
+          Frango Seara
+          <!-- ✦ AULA 14: atualizado via textContent -->
+          <span class="preco-tag" id="preco-seara">R$ 12,80</span>
+        </li>
+
+        <li class="item" data-marca="flora" data-preco="8.90">
+          Sabão Flora
+          <span class="preco-tag" id="preco-flora">R$ 8,90</span>
+        </li>
+
+        <!-- item destaque — duas classes -->
+        <li class="item destaque" data-marca="vigor" data-preco="6.50">
+          Iogurte Vigor
+          <span class="preco-tag" id="preco-vigor">R$ 6,50</span>
+        </li>
+
+      </ul>
+
+      <button class="btn-primario">Ver Todos</button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════
+      AULA 13 — SOBRE O GRUPO J&F
+      (sem alterações na Aula 14)
+    ════════════════════════════════════════════════════════ -->
+    <section id="sobre" class="secao">
+      <h2>Sobre o Grupo J&F</h2>
+      <p>
+        O Grupo J&F é um dos maiores conglomerados empresariais do Brasil,
+        presente nos setores de alimentos, celulose, energia e finanças.
+      </p>
+      <p>
+        Marcas como JBS, Seara, Flora, Vigor e Banco Original fazem parte
+        deste grupo que emprega milhares de colaboradores em todo o país.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>DAD 2026 &bull; Germinare TECH / Instituto J&F &bull; Prof. Rodolfo G. da Silva</p>
+  </footer>
+
+  <!--
+    Scripts sempre ao final do <body>.
+    Para praticar o exercício, ative script.js:
+    <script src="script.js"></script>
+  -->
+  <!-- gabarito ativo para o professor: -->
+  <script src="gabarito.js"></script>
+
+</body>
+</html>

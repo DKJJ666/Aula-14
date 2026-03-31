@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--
+  EXERCÍCIO 05 — Formulário XSS-Safe · Banco Original
+  Nível: ⭐⭐⭐⭐⭐ Desafio
+  Aula 14 · DAD 2026 · Germinare TECH
+  SITUAÇÃO-PROBLEMA:
+  O Banco Original recebe formulários de candidatura.
+  Você deve exibir os dados lidos com total segurança,
+  comentar cada escolha textContent vs innerHTML, e
+  demonstrar o bloqueio de XSS ao vivo.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candidatura Banco Original — Exercício 05</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="formulario-candidatura">
+    <header class="banco-header">
+      <h1>Banco Original — Formulário de Candidatura</h1>
+      <p class="subtitulo">Estágio em Tecnologia · 2026</p>
+    </header>
+
+    <form id="form-candidatura" novalidate>
+
+      <div class="campo-grupo">
+        <label for="input-nome">Nome completo *</label>
+        <input type="text" id="input-nome" placeholder="Seu nome completo" required>
+      </div>
+
+      <div class="campo-grupo">
+        <label for="input-email">E-mail corporativo *</label>
+        <input type="email" id="input-email" placeholder="voce@empresa.com" required>
+      </div>
+
+      <div class="campo-grupo">
+        <label for="input-linkedin">LinkedIn (opcional)</label>
+        <input type="text" id="input-linkedin" placeholder="linkedin.com/in/seuperfil">
+      </div>
+
+      <div class="campo-grupo">
+        <label for="select-area">Área de interesse *</label>
+        <select id="select-area" required>
+          <option value="">Selecione...</option>
+          <option value="frontend">Desenvolvimento Frontend</option>
+          <option value="backend">Desenvolvimento Backend</option>
+          <option value="dados">Análise de Dados</option>
+          <option value="infra">Infraestrutura</option>
+        </select>
+      </div>
+
+      <div class="campo-grupo">
+        <label for="textarea-motivacao">Por que o Banco Original? *</label>
+        <textarea id="textarea-motivacao" rows="4"
+          placeholder="Descreva sua motivação (mínimo 30 caracteres)"></textarea>
+        <small id="contador-chars">0 / 30 caracteres mínimos</small>
+      </div>
+
+      <div class="campo-grupo checkbox-grupo">
+        <label>
+          <input type="checkbox" id="chk-lgpd" required>
+          Autorizo o tratamento dos meus dados conforme a LGPD.
+        </label>
+      </div>
+
+      <button type="submit" id="btn-enviar">Enviar Candidatura</button>
+
+    </form>
+
+    <div id="preview-candidatura" class="preview-box" hidden>
+      <h2>Preview da Candidatura</h2>
+      <div id="conteudo-preview"></div>
+    </div>
+
+    <div id="resultado-validacao" class="resultado-box"></div>
+
+  </main>
+
+  <script src="exercicio.js"></script>
+  <!-- <script src="gabarito.js"></script> -->
+</body>
+</html>

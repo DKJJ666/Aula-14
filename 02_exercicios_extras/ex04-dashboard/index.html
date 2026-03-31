@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  EXERCÍCIO 04 — Dashboard KPI · JBS Friboi
+  Nível: ⭐⭐⭐⭐ Avançado
+  Aula 14 · DAD 2026 · Germinare TECH
+  SITUAÇÃO-PROBLEMA:
+  O dashboard executivo da JBS precisa ler KPIs do DOM e
+  atualizar dinamicamente usando textContent + innerHTML.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard KPI JBS — Exercício 04</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="dashboard">
+    <header class="jbs-header">
+      <h1>Dashboard Executivo JBS</h1>
+      <p class="subtitulo">KPIs de Faturamento · Jan 2026</p>
+    </header>
+
+    <section id="kpis">
+      <div class="kpi-card" data-empresa="JBS Friboi" data-valor="2400" data-meta="2200">
+        <h2 class="kpi-empresa">JBS Friboi</h2>
+        <p class="kpi-valor">R$ 2,4 bi</p>
+        <p class="kpi-meta">Meta: R$ 2,2 bi</p>
+        <span class="kpi-status tendencia-alta">▲ Acima da meta</span>
+      </div>
+      <div class="kpi-card" data-empresa="Seara" data-valor="1850" data-meta="2000">
+        <h2 class="kpi-empresa">Seara</h2>
+        <p class="kpi-valor">R$ 1,85 bi</p>
+        <p class="kpi-meta">Meta: R$ 2,0 bi</p>
+        <span class="kpi-status tendencia-queda">▼ Abaixo da meta</span>
+      </div>
+      <div class="kpi-card" data-empresa="Vigor" data-valor="620" data-meta="600">
+        <h2 class="kpi-empresa">Vigor</h2>
+        <p class="kpi-valor">R$ 620 mi</p>
+        <p class="kpi-meta">Meta: R$ 600 mi</p>
+        <span class="kpi-status tendencia-alta">▲ Acima da meta</span>
+      </div>
+      <div class="kpi-card" data-empresa="Banco Original" data-valor="380" data-meta="420">
+        <h2 class="kpi-empresa">Banco Original</h2>
+        <p class="kpi-valor">R$ 380 mi</p>
+        <p class="kpi-meta">Meta: R$ 420 mi</p>
+        <span class="kpi-status tendencia-queda">▼ Abaixo da meta</span>
+      </div>
+    </section>
+
+    <div id="analise-executiva" class="analise-box">Carregando análise...</div>
+  </main>
+  <script src="exercicio.js"></script>
+  <!-- <script src="gabarito.js"></script> -->
+</body>
+</html>

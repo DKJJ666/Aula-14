@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  ARQUIVO 01 — 01_index.html
+  Projeto: Painel Colaborador J&F
+  Disciplina: DAD 2026 — Desenvolvimento de Aplicações Dinâmicas
+  Aula 14: Manipulação de Conteúdo — textContent, innerText e innerHTML
+  Professor: Rodolfo Gonçalves da Silva
+  Instituição: Germinare TECH / Instituto J&F
+  ============================================================
+
+  O QUE É ESTE ARQUIVO?
+  ──────────────────────
+  Este é o HTML do Painel Colaborador J&F, que cresce a cada
+  aula. Na Aula 14, adicionamos elementos que serão preenchidos
+  dinamicamente via textContent e innerHTML.
+
+  ESTRUTURA DE ARQUIVOS DO PROJETO:
+  ───────────────────────────────────
+  01_index.html   ← você está aqui (estrutura / esqueleto)
+  02_style.css    ← aparência visual
+  03_script.js    ← exercício do ALUNO (com PREENCHA_AQUI)
+  04_gabarito.js  ← gabarito completo comentado
+  05_conceitos.js ← material de aprofundamento teórico
+
+  NOVIDADES DA AULA 14:
+  ──────────────────────
+  - Elementos com id destinados a receber textContent
+  - Seção de notificações destinada ao innerHTML
+  - Elemento oculto (display:none) para demonstrar
+    a diferença entre textContent e innerText
+  ============================================================
+-->
+<html lang="pt-BR">
+
+<head>
+  <!-- ─────────────────────────────────────────────────────
+    META CHARSET — sem isso acentos não aparecem
+  ──────────────────────────────────────────────────────── -->
+  <meta charset="UTF-8">
+
+  <!-- ─────────────────────────────────────────────────────
+    META VIEWPORT — comportamento em telas de celular
+  ──────────────────────────────────────────────────────── -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Painel Colaborador J&F — Aula 14</title>
+
+  <!-- ─────────────────────────────────────────────────────
+    CSS no <head> evita FOUC (Flash of Unstyled Content)
+  ──────────────────────────────────────────────────────── -->
+  <link rel="stylesheet" href="02_style.css">
+</head>
+
+<body>
+  <!-- ─────────────────────────────────────────────────────
+    <main id="app"> → ponto de entrada do JavaScript.
+    Todos os elementos que o script vai manipular estão aqui.
+  ──────────────────────────────────────────────────────── -->
+  <main id="app">
+
+    <!-- ───────────────────────────────────────────────────
+      CABEÇALHO DO PAINEL
+      O h1 será atualizado dinamicamente via textContent.
+      O .subtitulo também receberá texto via JS.
+    ──────────────────────────────────────────────────────── -->
+    <header class="cabecalho">
+      <div class="cabecalho-info">
+        <h1 id="titulo-painel">Painel Colaborador J&F</h1>
+        <!-- AULA 14: este subtítulo será preenchido via textContent -->
+        <p id="subtitulo-painel" class="subtitulo">Carregando...</p>
+      </div>
+      <!-- AULA 14: badge de status — atualizado via textContent -->
+      <span id="status-sistema" class="status-badge">● Offline</span>
+    </header>
+
+    <!-- ───────────────────────────────────────────────────
+      SEÇÃO: SAUDAÇÃO PERSONALIZADA
+      O nome do colaborador vem de um "input" simulado.
+      Regra de segurança: dado do usuário → textContent.
+
+      ELEMENTO OCULTO: .saudacao-secreto tem display:none
+      Serve para demonstrar a diferença entre textContent
+      (retorna o texto oculto) e innerText (não retorna).
+    ──────────────────────────────────────────────────────── -->
+    <section id="secao-saudacao" class="secao">
+      <h2>Bem-vindo(a) ao Painel</h2>
+      <!-- AULA 14: preenchido via textContent com nome do colaborador -->
+      <p id="saudacao-colaborador" class="saudacao-texto">Identificando colaborador...</p>
+      <!-- display:none — usado na demonstração textContent vs innerText -->
+      <span class="saudacao-secreto" style="display:none">CARGO_CONFIDENCIAL: Gerente</span>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────
+      SEÇÃO: PLACAR DE MÉTRICAS
+      Valores numéricos → textContent (sem HTML a renderizar)
+    ──────────────────────────────────────────────────────── -->
+    <section id="secao-metricas" class="secao">
+      <h2>Métricas do Dia</h2>
+      <div class="metricas-grid">
+
+        <!-- AULA 14: .metrica-valor → atualizado via textContent -->
+        <div class="metrica-card" id="card-tarefas">
+          <span class="metrica-label">Tarefas Concluídas</span>
+          <span class="metrica-valor" id="valor-tarefas">--</span>
+        </div>
+
+        <div class="metrica-card" id="card-reunioes">
+          <span class="metrica-label">Reuniões Hoje</span>
+          <span class="metrica-valor" id="valor-reunioes">--</span>
+        </div>
+
+        <div class="metrica-card" id="card-mensagens">
+          <span class="metrica-label">Mensagens não Lidas</span>
+          <span class="metrica-valor" id="valor-mensagens">--</span>
+        </div>
+
+        <div class="metrica-card" id="card-produtividade">
+          <span class="metrica-label">Produtividade</span>
+          <span class="metrica-valor" id="valor-produtividade">--</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────
+      SEÇÃO: NOTIFICAÇÕES CORPORATIVAS
+      Lista gerada dinamicamente → innerHTML com array interno.
+      Os dados NÃO vêm do usuário → innerHTML é seguro aqui.
+    ──────────────────────────────────────────────────────── -->
+    <section id="secao-notificacoes" class="secao">
+      <h2>Notificações Corporativas</h2>
+      <!-- AULA 14: esta ul será preenchida via innerHTML -->
+      <ul id="lista-notificacoes" class="lista-notificacoes">
+        <li class="notif-placeholder">Carregando notificações...</li>
+      </ul>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────
+      SEÇÃO: PRODUTOS DO GRUPO J&F
+      Lista de produtos já existia na Aula 13.
+      Na Aula 14 adicionamos atualização de preços via textContent.
+    ──────────────────────────────────────────────────────── -->
+    <section id="sobre" class="secao">
+      <h2>Produtos do Grupo J&F</h2>
+      <ul id="lista">
+        <li class="item" data-marca="seara" data-preco="12.80">
+          Frango Seara
+          <!-- AULA 14: o span de preço será atualizado via textContent -->
+          <span class="preco-tag" id="preco-seara">R$ 12,80</span>
+        </li>
+        <li class="item" data-marca="flora" data-preco="8.90">
+          Sabão Flora
+          <span class="preco-tag" id="preco-flora">R$ 8,90</span>
+        </li>
+        <li class="item destaque" data-marca="vigor" data-preco="6.50">
+          Iogurte Vigor
+          <span class="preco-tag" id="preco-vigor">R$ 6,50</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>DAD 2026 &bull; Germinare TECH / Instituto J&F &bull; Prof. Rodolfo G. da Silva</p>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════
+    SCRIPTS — SEMPRE AO FINAL DO <body>
+    O DOM precisa estar montado antes do JavaScript rodar.
+  ══════════════════════════════════════════════════════════ -->
+
+  <!--
+    Para praticar o exercício:
+    <!-- aluno: descomente a linha abaixo para praticar -->
+  <script src="03_script.js"></script>
+  -->
+
+  <!-- Gabarito ativo para o professor: -->
+  <!-- <script src="04_gabarito.js"></script> -->
+
+</body>
+
+</html>

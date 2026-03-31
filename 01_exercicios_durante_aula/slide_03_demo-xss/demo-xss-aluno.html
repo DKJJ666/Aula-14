@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  Slide 3 — Demo XSS · Versão ALUNO
+  ──────────────────────────────────
+  SITUAÇÃO-PROBLEMA:
+  Este formulário tem uma vulnerabilidade de segurança.
+  Seu desafio:
+
+  1. Digite seu nome no campo e clique em "Enviar".
+     Observe o que aparece.
+
+  2. Agora tente digitar este payload no campo:
+     <img src=x onerror="alert('XSS!')">
+     O que acontece? Por quê?
+
+  3. Encontre a linha no script que causa o problema.
+     Corrija-a usando a propriedade segura.
+     Repita o teste — o que muda?
+
+  4. Comente no código por que a correção funciona.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Demo XSS — Exercício do Aluno</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: sans-serif; background: #0D1B2A; color: #CDD9E5;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; min-height: 100vh; gap: 1.5rem; padding: 2rem;
+    }
+    h1 { font-size: 1.3rem; color: #79C0FF; }
+    .card {
+      background: #1B2A4A; border: 1px solid #30363D;
+      border-radius: 8px; padding: 1.5rem; width: 100%; max-width: 520px;
+    }
+    label { display: block; font-size: 0.9rem; color: #94A3B8; margin-bottom: 0.4rem; }
+    input[type="text"] {
+      width: 100%; padding: 0.6rem 0.85rem; background: #0D1117;
+      border: 1px solid #30363D; border-radius: 6px;
+      color: #CDD9E5; font-size: 1rem; margin-bottom: 0.75rem;
+    }
+    input:focus { outline: none; border-color: #79C0FF; }
+    button {
+      width: 100%; padding: 0.65rem; background: #1D6FA4;
+      color: #fff; border: none; border-radius: 6px;
+      font-size: 1rem; font-weight: bold; cursor: pointer;
+    }
+    #resultado {
+      margin-top: 1rem; padding: 0.75rem 1rem;
+      background: #0D1117; border: 1px solid #30363D;
+      border-radius: 6px; min-height: 2.5rem; font-size: 1rem;
+    }
+    .dica { font-size: 0.82rem; color: #6E7681; max-width: 520px; line-height: 1.5; }
+    .dica strong { color: #FFA657; }
+  </style>
+</head>
+<body>
+  <h1>🏦 Banco Original — Painel de Teste</h1>
+
+  <div class="card">
+    <label for="nome">Seu nome:</label>
+    <input type="text" id="nome" placeholder="Digite seu nome...">
+    <button id="btn">Enviar</button>
+    <div id="resultado">O resultado aparecerá aqui...</div>
+  </div>
+
+  <p class="dica">
+    <strong>Desafio:</strong> por que este código é perigoso?<br>
+    Tente digitar: <code>&lt;img src=x onerror="alert('XSS!')"&gt;</code><br>
+    Depois corrija o script e teste novamente.
+  </p>
+
+  <script>
+    'use strict';
+
+    const input     = document.getElementById('nome');
+    const resultado = document.getElementById('resultado');
+    const btn       = document.getElementById('btn');
+
+    btn.addEventListener('click', () => {
+      // ⚠️ ATENÇÃO: esta linha tem um problema de segurança.
+      // Identifique o problema e corrija com a propriedade correta.
+      // Justifique no comentário por que a correção funciona.
+
+      resultado.textContent = 'Olá, ' + input.value; // ← CORRIJA ESTA LINHA
+
+    });
+  </script>
+</body>
+</html>
